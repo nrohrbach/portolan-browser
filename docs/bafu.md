@@ -4,7 +4,7 @@ This fork shows one catalog, the BAFU Portolan catalog, in the Swiss federal loo
 
 ## What differs from Portolan Browser
 
-- **Catalog.** One fixed catalog, no data source picker (`config.js`).
+- **Catalog.** The BAFU catalog is the default. Any other catalog opens by URL (see below). No data source picker (`config.js`).
 - **Title and languages.** "BAFU Geodaten", `de-CH`, `fr-CH`, `it-CH` and `en` (`config.js`).
 - **Basemaps.** swisstopo vector tile styles.
 - **Theme.** Palette of [swiss/designsystem](https://github.com/swiss/designsystem) and self-hosted Noto Sans (`src/theme/`).
@@ -12,10 +12,22 @@ This fork shows one catalog, the BAFU Portolan catalog, in the Swiss federal loo
 - **Footer.** Contact, legal link and build info in four languages (`src/components/BafuFooter.vue`). The version is the commit hash, set at build time in `vite.config.js`.
 - **Deployment.** GitHub Pages workflow (`.github/workflows/deploy-demo.yml`).
 
-## Switch to another catalog
+## Open any catalog by URL
 
-Set `catalogUrl` and add the host to `allowedDomains` in `config.js`. For a build, set the
-variables instead: `SB_catalogUrl` and `SB_allowedDomains='["host.example"]'`.
+`allowExternalAccess` is `true`, as in the original Portolan Browser. Append the catalog URL
+without `https://` to `#/external/`:
+
+```text
+https://<site>/#/external/host.example/path/catalog.json
+https://<site>/#/external/http:/localhost:8082/catalog.json   (plain http needs the prefix)
+```
+
+The server must allow CORS. `allowedDomains` only controls which hosts receive credentials,
+so external catalogs need no entry.
+
+## Switch the default catalog
+
+Set `catalogUrl` in `config.js`, or `SB_catalogUrl` for a build.
 
 ## Deploy to GitHub Pages
 

@@ -1,14 +1,16 @@
 export default {
-  // PoC catalog. Switch to the official BAFU catalog with SB_catalogUrl at
-  // build time, and add its host to allowedDomains.
+  // Default catalog (PoC). Switch to the official BAFU catalog with SB_catalogUrl
+  // at build time. Other catalogs open through #/external/<host>/<path>.
   catalogUrl: "https://ron-portolan.s3.eu-central-1.amazonaws.com/portolan/catalog.json",
   registryUrl: null,
   catalogTitle: "BAFU Geodaten",
   catalogTitleAfterImage: null,
   // BafuHeader draws the logo and the title, so there is no image to resolve.
   catalogImage: null,
-  // This browser serves one catalog. It is not a general STAC viewer.
-  allowExternalAccess: false,
+  // Any catalog can be opened by URL, as in the original Portolan Browser:
+  // #/external/<host>/<path>/catalog.json. The default catalog stays the BAFU one.
+  allowExternalAccess: true,
+  // Hosts that receive credentials. Opening a catalog by URL does not need an entry.
   allowedDomains: ["ron-portolan.s3.eu-central-1.amazonaws.com"],
   enforcedColorMode: "light",
   detectLocaleFromBrowser: true,
