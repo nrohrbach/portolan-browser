@@ -1,6 +1,7 @@
 # BAFU Geodaten
 
-This fork shows one catalog, the BAFU Portolan catalog, in the Swiss federal look.
+This fork shows the BAFU Portolan catalog by default, in the Swiss federal look. It is based on
+Portolan Browser 0.2.0.
 
 ## What differs from Portolan Browser
 

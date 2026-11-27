@@ -271,6 +271,18 @@
       "tooBig": "El archivo GeoParquet es demasiado grande para cargarlo en el mapa ({size} MB, límite {maxSize} MB).",
       "tooLarge": "Los datos GeoParquet tienen {count} entidades, demasiadas para mostrarlas directamente en el mapa (límite: {max})."
     },
+    "zarr": {
+      "chunkShape": "{title} no está fragmentado para mostrarlo en el mapa. Una tesela leería {factor} veces los datos que dibuja, por lo que el navegador no lo muestra.",
+      "codec": "{title} está comprimido con {codecs}. El navegador no puede descodificarlo.",
+      "crs": "{title} usa la proyección {projection}. El navegador no puede reproyectarla.",
+      "loadError": "No se pudieron cargar los datos Zarr para mostrarlos.",
+      "noGeo": "{title} no declara ninguna referencia espacial, por lo que el navegador no puede situarlo en el mapa.",
+      "orderAxes": "{title} no almacena sus dimensiones espaciales {y} y {x} como sus dos últimos ejes, en ese orden. El navegador no puede transponer una matriz, así que no puede mostrarla.",
+      "orderColumnMajor": "{title} se almacena columna por columna (orden Fortran). El navegador solo puede dibujar una matriz almacenada fila por fila.",
+      "orderTranspose": "{title} tiene un códec de transposición que reordena sus ejes a {order}. El navegador solo puede dibujar una matriz almacenada fila por fila.",
+      "zoomIn": "Acerca el zoom hasta el nivel {zoom} para ver estos datos Zarr.",
+      "zoomInNoOverviews": "Este almacén Zarr no tiene vistas generales, por lo que solo se dibuja desde el nivel de zoom {zoom}. Acerca el zoom para verlo."
+    },
     "zoom": {
       "in": {
         "description": "Acercar el zoom",
@@ -307,12 +319,17 @@
     "allColumns": "Todas las columnas",
     "dataPreview": "Vista previa de datos",
     "filterPlaceholder": "Filtrar filas...",
+    "globUnresolved": "No se puede mostrar la vista previa: el href es un patrón sobre muchos archivos y los metadatos de los elementos de la colección no nombran un archivo para él.",
     "loadFailed": "No se pudieron cargar los datos parquet: {message}",
     "loadedRowCount": "{loaded} / {total} fila | {loaded} / {total} filas",
     "loadingMetadata": "Cargando metadatos...",
     "loadingRows": "Cargando fila ({count})... | Cargando filas ({count})...",
     "networkError": "No se puede mostrar la vista previa: el acceso entre orígenes no está permitido o hay un error de red.",
     "pageRows": "Fila {from}–{to} de {total} | Filas {from}–{to} de {total}",
+    "partitionedData": "Datos particionados | Datos particionados ({count} archivo) | Datos particionados ({count} archivos)",
+    "partitionPreview": "Vista previa de la única partición: {name}. | Vista previa de la primera de {count} particiones: {name}.",
+    "partitionLoadedRowCount": "{loaded} de {total} fila en esta partición | {loaded} de {total} filas en esta partición",
+    "partitionRowCount": "{count} fila en esta partición | {count} filas en esta partición",
     "retry": "Reintentar",
     "rowCount": "{count} fila | {count} filas",
     "showingOf": "Mostrando la primera {loaded} de {total} fila | Mostrando las primeras {loaded} de {total} filas",

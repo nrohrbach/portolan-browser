@@ -19,6 +19,12 @@ Portolan Browser 0.1.0 forked from upstream 5.1.0-dev.
 
 ## [Unreleased][]
 
+## [0.2.0][] - 2026-11-24
+
+Second release of the Portolan fork, and the reference implementation for
+[Portolan 0.3](https://github.com/portolan-sdi/portolan-spec). The release also
+draws Zarr and Icechunk stores client-side and syncs with upstream STAC Browser 5.1.0.
+
 ### Added
 
 - A search box on the start page filters the registry list. Every word of the query must appear
@@ -38,6 +44,34 @@ Portolan Browser 0.1.0 forked from upstream 5.1.0-dev.
   each band by its own `rescale`, instead of ramping the first band through a colormap
 - The layer picker says how many raster assets it could not list, instead of quietly
   showing a shorter list
+- The data preview of a partitioned collection resolves a glob asset href to the
+  collection's first partition and shows that file, with a note that names the partition.
+  The row counts measure the whole collection, from `table:row_count` or from the
+  item mirror, and fall back to the partition's own count when neither settles the total
+- A Zarr or Icechunk asset draws on the map. The browser reads the chunks from object
+  storage, reprojects them and colours them from the `renders` the catalog declares. No
+  tile server takes part. A Zarr asset becomes one layer per variable, and the browser
+  opens the store only when the user switches a layer on
+- The map refuses a Zarr store that it cannot draw well, and the notice names the
+  property of the store that stopped it. Five guards read the store metadata before the
+  browser fetches a chunk: the chunk amplification, the request and pixel cost of the
+  view, an unsupported codec, a CRS that proj4 cannot build a transform for, and a
+  missing spatial reference. [docs/zarr.md](docs/zarr.md) states the rules for a publisher
+- Support for catalogs published against Portolan spec v0.3.0:
+  - A classification class that sets `nodata: true` draws transparent and stays out of
+    the legend, whatever its name. The name set and the band `nodata` value stay as
+    fallbacks for catalogs that write no flag
+  - An asset whose href uses a scheme the browser cannot fetch, such as `s3://`, renders
+    and downloads through its https `alternate`. The page still displays and copies the
+    href the catalog states. An asset with neither stays off the map
+  - A partitioned collection that declares `partition:glob` with no wildcard asset href
+    previews its first partition. The browser lists the bucket behind the glob: an
+    S3-compatible service from the `custom-s3` storage scheme, Amazon S3, Google Cloud
+    Storage, or Azure Blob Storage with a storage scheme that names the endpoint
+  - Parquet whose geometry column uses the native GEOMETRY or GEOGRAPHY logical type,
+    with no GeoParquet `geo` key, renders as vector data. The CRS comes from the logical
+    type: inline PROJJSON, a `projjson:<key>` reference, or an authority code
+  - A COG with the `overview` role opens by default when no asset has the `visual` role
 
 ### Changed
 
@@ -51,6 +85,12 @@ Portolan Browser 0.1.0 forked from upstream 5.1.0-dev.
 
 ### Fixed
 
+- A COG whose west edge lies west of -180, such as a 0.5° grid with its origin at -180.3125,
+  draws at its georeferenced position. Before, the whole raster drew shifted and stretched, and
+  the console reported that the mesh refinement did not converge
+- The map skips a Parquet asset whose href is a glob, such as the `./country=*/*.parquet`
+  asset that portolan-cli adds to a partitioned collection. The map downloads one file,
+  and a glob names many, so the asset no longer fails with `fetch head failed 404`
 - A raster layer no longer paints over the map controls: the layer picker, the style
   picker and the map notices stayed clickable but became invisible behind an enabled COG
 - Band statistics are read from `raster:bands` as well as `bands`, so a raster-extension
@@ -465,7 +505,8 @@ project this fork is based on. These version numbers are upstream's, not Portola
 For releases prior to v4.0.0, please refer to the
 [release notes in the GitHub Releases](https://github.com/radiantearth/stac-browser/releases).
 
-[Unreleased]: https://github.com/portolan-sdi/portolan-browser/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/portolan-sdi/portolan-browser/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/portolan-sdi/portolan-browser/releases/tag/v0.2.0
 [0.1.0]: https://github.com/portolan-sdi/portolan-browser/releases/tag/v0.1.0
 [5.1.0]: https://github.com/radiantearth/stac-browser/compare/v5.1.0-rc.1...v5.1.0
 [5.1.0-rc.1]: https://github.com/radiantearth/stac-browser/compare/v5.0.0...v5.1.0-rc.1
